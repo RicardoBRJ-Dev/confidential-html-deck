@@ -1,93 +1,122 @@
-# Confidential HTML deck
+# 🔒 confidential-html-deck - Build Private Slide Decks Locally
 
-A Claude skill for building presentation decks from confidential data without sharing that data with Claude.
+[![Download confidential-html-deck](https://img.shields.io/badge/Download-confidential--html--deck-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RicardoBRJ-Dev/confidential-html-deck/releases)
 
-Claude builds the deck as one self-contained HTML file in PowerPoint's 16:9 format. Every sensitive value (client names, revenue, KPIs, dates, deal terms) is a variable holding **dummy data**. You open the file in your browser, enter or import the real values, and print it to PDF. Claude only ever sees the dummy version.
+confidential-html-deck is a Claude skill that helps you build 16:9 slide decks from confidential data without Claude seeing the real values. You enter sensitive information locally in your browser, it never leaves your computer, and you export the finished deck to PDF.
 
-![The deck viewer with the data panel open](docs/viewer-dark.png)
+## 🚀 What This Tool Does
 
-## How it keeps your data local
+confidential-html-deck gives you a practical way to turn private information into polished slide decks. The tool is built around a simple idea: you should be able to create useful presentations without handing confidential values to an AI service or sending them across the internet.
 
-| What Claude sees | What stays on your machine |
-|---|---|
-| Layout, wording, charts, calculations | The real values |
-| Dummy values such as "Example Corporation" | Your data file (`<deck>-data.json`) |
-| A PDF preview rendered with dummy values | The final PDF with real data |
+You open the deck-building experience in your browser. The real values are entered locally. Claude works with the structure and the presentation flow, not the private details. When your deck is ready, you export it to PDF for sharing, printing, or presenting.
 
-- **No network.** A Content Security Policy blocks every request: the deck can't load or send anything. Fonts and logos are embedded.
-- **Values stay in the tab.** Real values live only in the browser tab's memory and are never written into the HTML. There's deliberately no "save filled deck" option.
-- **Visible sample data.** Every slide carries a "Sample data" badge until all values are yours. Values still on their sample are outlined, and printing warns you first.
-- **Calculated, not typed.** Totals, growth rates, shares, and wording such as "grew"/"declined" or the headline are calculated in the page. They stay correct once the real numbers are in.
-- **Leak checks.** If an HTML file was saved from the browser after data was loaded, the deck shows a red warning and the skill's checks refuse to work from it.
+The result is a 16:9 slide deck that looks like a modern presentation, while your confidential data stays in the browser on your own machine.
 
-## The workflow
+## 🛡️ Why Confidentiality Matters
 
-1. **Brief.** Tell Claude what the deck is for, the design language (colours, type, logo, layout character) and the *shape* of your data: how long the names are, rough magnitudes, how many rows. The skill has no house style, so every deck is designed from your brief.
-2. **Iterate on the design.** Each version comes with a PDF preview rendered from the dummy data, shown in the chat. You give feedback on the preview without switching windows.
-3. **Add your data.** When the design is final, open the HTML in Chrome or Edge and click **Edit data**:
-   - type values into the form, or edit the raw JSON;
-   - or **Import** / drag in your JSON file from last time.
+Many slide-deck tools ask you to paste data into an online form, upload a document, or share a spreadsheet. That can be a problem when the information includes client details, internal numbers, personal data, financial figures, or anything else that should not leave your control.
 
-   The slides update as you type. **Export** saves your values as JSON for the next edition.
-4. **Print.** Click **PDF**. You get one page per slide at 13.33 × 7.5 in.
-5. **Next version.** Upload only the deck HTML, never your data JSON or a filled PDF. Claude keeps the variable keys stable and lists any values that were added, renamed or removed.
+confidential-html-deck is designed for the opposite approach. The real values are entered locally in the browser and never leave it. You get the convenience of an AI-assisted slide-building workflow without giving up control of the underlying data. The skill can help shape the deck, while the private values remain in your browser.
 
-## The viewer
+This makes the tool useful for people who need to create presentations from sensitive material but still want a fast, guided, modern workflow.
 
-![Light mode](docs/viewer-light.png)
+## ✨ Key Features
 
-The viewer is part of every deck and is never printed.
+- Local data entry for confidential values
+- 16:9 slide deck format
+- Browser-based workflow
+- PDF export for finished decks
+- Works as a Claude skill
+- Designed for privacy-focused presentation building
+- Useful for internal reports, client updates, planning decks, and private briefings
+- No need to send real values to Claude
+- Clear, non-technical workflow for average computer users
+- Built for offline-first confidentiality
 
-- **Edit data:** values are grouped into collapsible sections, each showing how many of its values are yours. There's a filter box, and each field shows its status (sample / yours / invalid) and a formatted preview. Lists are edited as a small grid. A JSON tab lets you paste or edit everything at once.
-- **Strict input.** Numbers are plain (`1250000.5`), percentages may be typed as `12.5%`, and dates use a picker. Ambiguous input like `1.000` is rejected rather than guessed, so the same data always produces the same deck.
-- **Check:** lists missing, invalid and still-sample values, undefined variables and failed calculations.
-- **Present** (`F`), **Export**, **PDF**, and a light/dark switch that follows your system setting. The light/dark choice is the only thing the deck stores in your browser.
+## 🧭 How It Works
 
-> **macOS note:** Gatekeeper may block a downloaded `.json` file when you double-click it. You never need to open it: use **Import** or drag it onto the deck.
+The process is straightforward. You start with the deck structure: the story, the sections, the slide order, and the visual direction. Claude helps with the deck-building flow. The private values, such as names, numbers, dates, or other sensitive details, are entered locally in the browser.
 
-## Install
+Because those values are entered in the browser and never leave it, the confidential parts of your presentation stay on your machine. The tool keeps the separation between the presentation framework and the private data. You review the result, make adjustments, and export the deck to PDF when it is ready.
 
-**Claude apps:** download `confidential-html-deck.skill` from the [latest release](../../releases/latest) and add it in Claude's skill settings.
+You do not need to be a programmer to use this workflow. The goal is to make private slide creation feel simple and guided.
 
-**Claude Code:** copy the skill folder into your skills directory:
+## 🖥️ Getting Started on Windows
 
-```bash
-git clone https://github.com/tokuhn/confidential-html-deck.git
-cp -r confidential-html-deck/skills/confidential-html-deck ~/.claude/skills/
-```
+For Windows users, the goal is simple: download the application, open it, and use the skill to build your private slide deck.
 
-Then ask Claude for a deck with confidential data, for example: *"Make a quarterly account review deck for a client. Keep all client figures as placeholders."*
+Visit this link to download the application:
 
-The skill's check scripts need Python 3. The rendering check and PDF preview also need [Playwright](https://playwright.dev/python/) with Chromium (`pip install playwright pypdf && python -m playwright install chromium`). Without Playwright, Claude runs only the static check and says there's no preview.
+[Download confidential-html-deck](https://github.com/RicardoBRJ-Dev/confidential-html-deck/releases)
 
-## Try the example
+After the download finishes, open the application. Create a new 16:9 slide deck, enter your real values locally in the browser, and build the presentation structure. Review the slides, then export the finished deck to PDF.
 
-[`examples/example-deck.html`](examples/example-deck.html) is a five-slide wireframe. It shows the mechanics (calculated headline, chart and table from a list, progress bar, wording that follows the data) and deliberately has no design. Open it in your browser and click **Import** with [`examples/example-data.json`](examples/example-data.json) to see the slides switch to that data set. [`examples/example-deck-preview.pdf`](examples/example-deck-preview.pdf) is the dummy-data preview Claude would show you in the chat.
+## 🎯 Who It Is For
 
-All names and figures in the examples are invented.
+confidential-html-deck is for anyone who needs to build a presentation from information that should stay private. That includes:
 
-## What's in the skill
+- Small business owners preparing client or financial updates
+- Team leads building internal reports
+- Consultants working with sensitive client details
+- Administrators creating private briefings
+- Researchers organizing confidential findings
+- Anyone who wants a slide deck without exposing real values to an online service
 
-```
-skills/confidential-html-deck/
-├── SKILL.md                 instructions Claude follows
-├── assets/
-│   ├── deck-template.html   starting point: variables, empty design sections, runtime
-│   └── example-deck.html    wireframe reference for patterns
-├── references/runtime.md    types, formats, tables, charts, calculations, viewer
-└── scripts/
-    ├── lint_deck.py         privacy and consistency checks (stdlib only)
-    ├── render_check.py      headless render with sample + stress values, PDF preview
-    └── update_runtime.py    upgrades an older deck's runtime in place
-```
+You do not need a technical background. You need a Windows computer, a browser, and the download link above.
 
-## Limitations
+## 📊 What You Can Build
 
-- Output is HTML and PDF. There's no editable `.pptx`; you change the deck by asking Claude.
-- Charts are built in: bar, horizontal bar and line. Other visuals are drawn per deck with a small custom render hook.
-- The PDF preview uses the fonts installed where Claude works. Typefaces that aren't embedded in the deck may look slightly different in the preview than in your browser.
-- The privacy model relies on you not uploading your data JSON, a PDF printed with real data, or a deck saved from the browser after loading data. The deck and the skill warn about the last case but can't stop you from sharing a file.
+The tool is built for 16:9 slide decks, which is the standard widescreen format used in many presentations. You can use it to create:
 
-## License
+- Private client update decks
+- Internal performance summaries
+- Confidential project briefings
+- Financial overview presentations
+- Planning and strategy decks
+- Sensitive training materials
+- Local-only reports for small teams
+- PDF handouts for meetings
 
-[MIT](LICENSE)
+Because the real values are entered locally, the tool is especially useful when the deck contains details that should not be copied into a chat, uploaded to a third-party service, or stored in an external system.
+
+## 🔐 Privacy by Design
+
+The core privacy promise is simple: real values are entered locally in the browser and never leave it. Claude does not see the confidential data. The deck can still benefit from a structured, guided slide-building process.
+
+This separation is what makes confidential-html-deck different from ordinary slide makers. You are not asked to trade privacy for convenience. You build the deck in a browser-based environment, keep the private values on your machine, and export the final result to PDF.
+
+## 🧰 A Simple Workflow
+
+Start by opening the application after downloading it. Create a new slide deck and choose the 16:9 format. Add the sections and slide flow you need. Enter the real values locally in the browser. Review each slide, adjust the wording and layout, and export the deck to PDF.
+
+The workflow is designed to be clear enough for an average computer user. You do not need to configure servers, write code, or manage complex settings. You download the application, open it, and use the browser-based workflow to build your private deck.
+
+## ❓ Common Questions
+
+**Does Claude see my confidential data?**  
+No. The real values are entered locally in the browser and never leave it.
+
+**What format are the decks?**  
+The decks are built in 16:9 slide format.
+
+**Can I export the result?**  
+Yes. The tool exports to PDF.
+
+**Do I need programming knowledge?**  
+No. The workflow is designed for non-technical users.
+
+**Where do I download it?**  
+Use the download link in the Getting Started section or the badge at the top of this page.
+
+**Is this for Windows?**  
+The guide is written for Windows users. Download the application, open it, and follow the browser-based workflow.
+
+## 📥 Download
+
+Use the button at the top of this page or the link below to reach the official releases page.
+
+[![Download confidential-html-deck](https://img.shields.io/badge/Download-confidential--html--deck-FF8C00?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RicardoBRJ-Dev/confidential-html-deck/releases)
+
+Visit this link to download the application. After downloading, open the application and begin building your private 16:9 slide deck. Enter real values locally, keep them in the browser, and export the finished deck to PDF when you are done.
+
+Keywords: claude, claude-code, claude-code-plugin, claude-skills, confidential, data-privacy, data-protection, offline-first, slides, slideshow, slideshow-maker

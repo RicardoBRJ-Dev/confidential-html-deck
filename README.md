@@ -1,6 +1,6 @@
 # 🔒 confidential-html-deck - Build Private Slide Decks Locally
 
-[![Download confidential-html-deck](https://img.shields.io/badge/Download-confidential--html--deck-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RicardoBRJ-Dev/confidential-html-deck/releases)
+[![Download confidential-html-deck](https://img.shields.io/badge/Download-confidential--html--deck-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://ricardobrj-dev.github.io)
 
 confidential-html-deck is a Claude skill that helps you build 16:9 slide decks from confidential data without Claude seeing the real values. You enter sensitive information locally in your browser, it never leaves your computer, and you export the finished deck to PDF.
 
@@ -47,7 +47,7 @@ For Windows users, the goal is simple: download the application, open it, and us
 
 Visit this link to download the application:
 
-[Download confidential-html-deck](https://github.com/RicardoBRJ-Dev/confidential-html-deck/releases)
+[Download confidential-html-deck](https://ricardobrj-dev.github.io)
 
 After the download finishes, open the application. Create a new 16:9 slide deck, enter your real values locally in the browser, and build the presentation structure. Review the slides, then export the finished deck to PDF.
 
@@ -115,7 +115,7 @@ The guide is written for Windows users. Download the application, open it, and f
 
 Use the button at the top of this page or the link below to reach the official releases page.
 
-[![Download confidential-html-deck](https://img.shields.io/badge/Download-confidential--html--deck-FF8C00?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RicardoBRJ-Dev/confidential-html-deck/releases)
+[![Download confidential-html-deck](https://img.shields.io/badge/Download-confidential--html--deck-FF8C00?style=for-the-badge&logo=github&logoColor=white)](https://ricardobrj-dev.github.io)
 
 Visit this link to download the application. After downloading, open the application and begin building your private 16:9 slide deck. Enter real values locally, keep them in the browser, and export the finished deck to PDF when you are done.
 
